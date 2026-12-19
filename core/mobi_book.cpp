@@ -1254,7 +1254,7 @@ QList<TocItem> Reader::readNcx()
             if (path.size() >= 8)
                 path.clear();
             QList<TocItem> *children = childrenAt(path);
-            children->append({ item.title, item.href, {} });
+            children->append(TocItem{ item.title, item.href, {} });
             path.append(int(children->size()) - 1);
             paths.insert(item.num, path);
         }
@@ -1499,7 +1499,7 @@ void Reader::readMobi6()
                          }))
                         text += piece->text + u' ';
                     const QString target = href.startsWith(u'#') ? pageName(k) + href : href;
-                    m_toc.append({ text.simplified(), QStringLiteral("text/") + target, {} });
+                    m_toc.append(TocItem{ text.simplified(), QStringLiteral("text/") + target, {} });
                     continue;
                 }
                 walk(*child);

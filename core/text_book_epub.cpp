@@ -416,7 +416,7 @@ bool fb2ToEpub(const QString &fb2, const QString &epub, QString *error)
                         continue;
                     if (sub->attribute(QStringLiteral("id")).isEmpty())
                         sub->setAttribute(QStringLiteral("id"), QStringLiteral("cousoir-%1-%2").arg(parts.size()).arg(++number));
-                    point.children.append({ subTitle, name + u'#' + sub->attribute(QStringLiteral("id")), {} });
+                    point.children.append(NavPoint{ subTitle, name + u'#' + sub->attribute(QStringLiteral("id")), {} });
                 }
                 if (!point.title.isEmpty())
                     toc.append(point);
@@ -472,7 +472,7 @@ bool fb2ToEpub(const QString &fb2, const QString &epub, QString *error)
         pages.append({ part.name, page(title, language, body) });
     }
     if (toc.isEmpty())
-        toc.append({ title, pages.first().first, {} });
+        toc.append(NavPoint{ title, pages.first().first, {} });
     return writeBook(epub, title, metadata.authors, language, pages, book.images(), toc, cover, error);
 }
 
