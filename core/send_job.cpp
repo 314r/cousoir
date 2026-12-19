@@ -89,6 +89,9 @@ def stand_in(db, dev):
             self.device = self.connected_device = device
             self.is_device_connected = True
 
+        def device_or_fail(self):
+            return self.connected_device
+
         def upload_books(self, done, files, names, on_card=None, titles=None, metadata=None, plugboards=None,
                          add_as_step_to_job=None):
             return Job(DeviceManager._upload_books(self, files, names, on_card=on_card, metadata=metadata,
